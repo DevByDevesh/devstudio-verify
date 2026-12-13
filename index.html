@@ -38,6 +38,26 @@ button:active{opacity:.85}
 .bad p{margin-top:10px;font-size:14px;color:#fecdd3}
 footer{text-align:center;padding:20px 16px 28px;font-size:12px;color:#7d72a3;line-height:1.9;border-top:1px solid #221144}
 footer a{color:#a855f7;text-decoration:none}
+
+.downloadBtn{background:linear-gradient(90deg,#15803d,#16a34a)}
+#printLetter{display:none}
+@media print{
+  @page{size:A4;margin:18mm}
+  body{background:#fff;color:#111;display:block}
+  .topbar,header,main,footer{display:none!important}
+  #printLetter{display:block;font-family:Georgia,'Times New Roman',serif;color:#111}
+  #printLetter .lh{text-align:center;border-bottom:3px solid #6d28d9;padding-bottom:14px;margin-bottom:22px}
+  #printLetter .lh h1{font-size:28px;letter-spacing:4px;color:#3b1470}
+  #printLetter .lh p{font-size:12px;color:#555;margin-top:4px}
+  #printLetter h2{text-align:center;font-size:20px;letter-spacing:2px;text-transform:uppercase;margin:18px 0;color:#3b1470}
+  #printLetter .meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:20px}
+  #printLetter p.body{font-size:15px;line-height:1.8;margin-bottom:14px;text-align:left}
+  #printLetter table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+  #printLetter td{border:1px solid #ccc;padding:9px 12px}
+  #printLetter td.k{width:38%;background:#f3efff;font-weight:700;color:#3b1470}
+  #printLetter .sign{margin-top:44px;font-size:15px;line-height:1.7}
+  #printLetter .verifyNote{margin-top:36px;border-top:1px solid #ccc;padding-top:12px;font-size:12px;color:#555;line-height:1.7}
+}
 </style>
 </head>
 <body>
@@ -59,6 +79,8 @@ footer a{color:#a855f7;text-decoration:none}
 </div>
 <div id="result" class="result" aria-live="polite"></div>
 </main>
+<div id="printLetter" aria-hidden="true"></div>
+<!-- print letter placeholder -->
 <footer>
 <b>Dev Studio</b> &middot; Nagpur, Maharashtra<br>
 <a href="https://devstudio.space">devstudio.space</a> &middot; <a href="mailto:devstudio.space@gmail.com">devstudio.space@gmail.com</a><br>
@@ -138,7 +160,10 @@ function verify(){
       row("Status", rec.status) +
       row("Issued By", rec.founders) +
       '</div>' +
-      '<p class="genuine">This is a genuine document issued by Dev Studio.</p>';
+      '<p class="genuine">This is a genuine document issued by Dev Studio.</p>' +
+      '<button type="button" class="downloadBtn" id="downloadBtn">Download Letter</button>' +
+      '<div class="hint">Opens print view — choose &quot;Save as PDF&quot; to download.</div>';
+    document.getElementById("downloadBtn").addEventListener("click", () => downloadLetter(rec));
   } else {
     box.className = "result bad";
     box.innerHTML =
@@ -148,6 +173,35 @@ function verify(){
 }
 function row(k, v){
   return '<div class="row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
+}
+
+function downloadLetter(rec){
+  const dateLabel = rec.document === "Offer Letter" ? "Issue Date" : "Joining Date";
+  const body = rec.document === "Offer Letter"
+    ? "We are pleased to offer you the position of <b>" + esc(rec.role) + "</b> at <b>Dev Studio</b>. This letter confirms the offer issued to you on <b>" + esc(rec.joiningDate) + "</b>."
+    : "Welcome to <b>Dev Studio</b>. We are pleased to confirm your joining with us as a <b>" + esc(rec.role) + "</b>, effective <b>" + esc(rec.joiningDate) + "</b>.";
+  document.getElementById("printLetter").innerHTML =
+    '<div class="lh"><h1>DEV STUDIO</h1><p>Websites &middot; Apps &middot; Automation</p>' +
+    '<p>Nagpur, Maharashtra &middot; devstudio.space &middot; devstudio.space@gmail.com</p>' +
+    '<p>Udyam Reg. No. UDYAM-MH-20-0388426</p></div>' +
+    '<div class="meta"><span>Ref. No.: <b>' + esc(rec.ref) + '</b></span><span>Date: <b>' + esc(rec.joiningDate) + '</b></span></div>' +
+    '<h2>' + esc(rec.document) + '</h2>' +
+    '<p class="body">Dear ' + esc(rec.employee) + ',</p>' +
+    '<p class="body">' + body + '</p>' +
+    '<table>' +
+    '<tr><td class="k">Employee</td><td>' + esc(rec.employee) + '</td></tr>' +
+    '<tr><td class="k">Role</td><td>' + esc(rec.role) + '</td></tr>' +
+    '<tr><td class="k">' + dateLabel + '</td><td>' + esc(rec.joiningDate) + '</td></tr>' +
+    '<tr><td class="k">Work Mode</td><td>' + esc(rec.workMode) + '</td></tr>' +
+    '<tr><td class="k">Status</td><td>' + esc(rec.status) + '</td></tr>' +
+    '</table>' +
+    '<p class="body">We look forward to your contribution to Dev Studio and to helping businesses grow with our website, app and automation services.</p>' +
+    '<div class="sign">For Dev Studio<br><br><b>Devesh Kumar</b><br>Founder, Dev Studio</div>' +
+    '<div class="verifyNote">This is a genuine document issued by Dev Studio. Verify online at devbydevesh.github.io/devstudio-verify using Reference No. ' + esc(rec.ref) + '.<br>Dev Studio &middot; Nagpur, Maharashtra &middot; Udyam Reg. No. UDYAM-MH-20-0388426</div>';
+  const oldTitle = document.title;
+  document.title = rec.employee + " " + rec.document + " - Dev Studio";
+  window.print();
+  document.title = oldTitle;
 }
 document.getElementById("verifyBtn").addEventListener("click", verify);
 document.getElementById("ref").addEventListener("keydown", e => { if(e.key === "Enter") verify(); });
