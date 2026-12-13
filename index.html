@@ -171,6 +171,21 @@ const RECORDS = [
     status: "Valid / Active",
     issuedBy: "Dev Studio",
     founders: "Devesh Kumar, Founder"
+  },
+  {
+    ref: "DS/HR/2026/005",
+    document: "Joining Letter",
+    employee: "Shivaram Mudavath",
+    role: "Business Development Executive",
+    joiningDate: "13 December 2026",
+    workMode: "Remote",
+    location: "",
+    email: "shivarammudavath777@gmail.com",
+    phone: "",
+    linkedin: "linkedin.com/in/mudavath-shivaram-931522376",
+    status: "Valid / Active",
+    issuedBy: "Dev Studio",
+    founders: "Devesh Kumar, Founder"
   }
 ];
 
@@ -226,7 +241,7 @@ function downloadLetter(rec){
     : "<li>Reach out to prospective clients and introduce Dev Studio's website and app development services.</li><li>Understand client requirements, present suitable solutions, and follow up until closure.</li><li>Maintain accurate records of outreach, responses and follow-ups in the company system.</li><li>Represent Dev Studio professionally in every client interaction.</li>";
   const terms = offer
     ? '<li><b>Engagement type:</b> Remote work from ' + esc(rec.location) + ', based on project requirements.</li><li><b>Confidentiality:</b> Client and project information shared with you is company property and must be used only for Dev Studio work. It must not be copied, shared or used for any personal or third-party purpose.</li><li><b>Work product:</b> Analysis and documentation created for Dev Studio projects belong to Dev Studio and its clients.</li><li><b>Notice:</b> Either side may end this engagement by giving notice in writing.</li>'
-    : '<li><b>Working days:</b> Monday to Friday, remote work from ' + esc(rec.location) + '.</li><li><b>Growth &amp; recognition:</b> Outstanding performance will be recognised with rewards and opportunities to grow with the company.</li><li><b>Confidentiality:</b> Client and lead data shared with you is company property and must be used only for Dev Studio work. It must not be copied, shared or used for any personal or third-party purpose.</li><li><b>Notice:</b> Either side may end this engagement by giving notice in writing.</li>';
+    : '<li><b>Working days:</b> Monday to Friday, remote work' + (rec.location ? ' from ' + esc(rec.location) : '') + '.</li><li><b>Growth &amp; recognition:</b> Outstanding performance will be recognised with rewards and opportunities to grow with the company.</li><li><b>Confidentiality:</b> Client and lead data shared with you is company property and must be used only for Dev Studio work. It must not be copied, shared or used for any personal or third-party purpose.</li><li><b>Notice:</b> Either side may end this engagement by giving notice in writing.</li>';
   const closing = offer
     ? 'Please confirm your acceptance of this offer by replying to this letter by email. We look forward to having you contribute to our technical team and wish you great success at Dev Studio.'
     : 'We are confident this will be a rewarding journey for you. Welcome aboard, and we wish you great success at Dev Studio.';
@@ -244,8 +259,10 @@ function downloadLetter(rec){
     (offer
       ? '<tr><td class="k">Team</td><td class="v">Technical Team</td><td class="k">Work Mode</td><td class="v">' + esc(rec.workMode) + '</td></tr>'
       : '<tr><td class="k">Joining Date</td><td class="v">' + esc(rec.joiningDate) + '</td><td class="k">Work Mode</td><td class="v">' + esc(rec.workMode) + '</td></tr>') +
-    '<tr><td class="k">Email</td><td class="v">' + esc(rec.email) + '</td><td class="k">Phone</td><td class="v">' + esc(rec.phone) + '</td></tr>' +
-    '<tr><td class="k">Location</td><td class="v">' + esc(rec.location) + '</td><td class="k">LinkedIn</td><td class="v">' + esc(rec.linkedin) + '</td></tr>' +
+    (rec.phone
+      ? '<tr><td class="k">Email</td><td class="v">' + esc(rec.email) + '</td><td class="k">Phone</td><td class="v">' + esc(rec.phone) + '</td></tr>' +
+        '<tr><td class="k">Location</td><td class="v">' + esc(rec.location) + '</td><td class="k">LinkedIn</td><td class="v">' + esc(rec.linkedin) + '</td></tr>'
+      : '<tr><td class="k">Email</td><td class="v">' + esc(rec.email) + '</td><td class="k">LinkedIn</td><td class="v">' + esc(rec.linkedin) + '</td></tr>') +
     '</table></div>' +
     '<h3>Role &amp; Responsibilities</h3><ul>' + resp + '</ul>' +
     '<h3>Terms of Engagement</h3><ul>' + terms + '</ul>' +
