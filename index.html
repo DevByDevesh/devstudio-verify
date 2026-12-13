@@ -77,7 +77,40 @@ const RECORDS = [
     workMode: "Remote (Ghaziabad)",
     status: "Valid / Active",
     issuedBy: "Dev Studio",
-    founders: "Devesh Kumar & Dipanshu Zalke"
+    founders: "Devesh Kumar, Founder"
+  },
+  {
+    ref: "DS/HR/2026/002",
+    document: "Joining Letter",
+    employee: "Vamshi M",
+    role: "Business Development Executive",
+    joiningDate: "13 December 2026",
+    workMode: "Remote (Hyderabad)",
+    status: "Valid / Active",
+    issuedBy: "Dev Studio",
+    founders: "Devesh Kumar, Founder"
+  },
+  {
+    ref: "DS/HR/2026/003",
+    document: "Joining Letter",
+    employee: "Arya Chighare",
+    role: "Business Development Executive",
+    joiningDate: "13 December 2026",
+    workMode: "Remote (Nagpur)",
+    status: "Valid / Active",
+    issuedBy: "Dev Studio",
+    founders: "Devesh Kumar, Founder"
+  },
+  {
+    ref: "DS/HR/2026/004",
+    document: "Offer Letter",
+    employee: "Vamshi M",
+    role: "Business Analyst",
+    joiningDate: "13 December 2026",
+    workMode: "Remote (Hyderabad)",
+    status: "Valid / Active",
+    issuedBy: "Dev Studio",
+    founders: "Devesh Kumar, Founder"
   }
 ];
 
@@ -100,11 +133,10 @@ function verify(){
       row("Document", rec.document) +
       row("Employee", rec.employee) +
       row("Role", rec.role) +
-      row("Joining Date", rec.joiningDate) +
+      row(rec.document === "Offer Letter" ? "Issue Date" : "Joining Date", rec.joiningDate) +
       row("Work Mode", rec.workMode) +
       row("Status", rec.status) +
-      row("Issued By", rec.issuedBy) +
-      row("Founders", rec.founders) +
+      row("Issued By", rec.founders) +
       '</div>' +
       '<p class="genuine">This is a genuine document issued by Dev Studio.</p>';
   } else {
